@@ -1,0 +1,4849 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Systems Management",
+    "description": "Systems Management Service HTTP API. Manage and monitor your distributed systems.",
+    "contact": {
+      "name": "National Instruments",
+      "url": "https://www.ni.com/systemlink",
+      "email": "support@ni.com"
+    },
+    "version": "1"
+  },
+  "paths": {
+    "/nisysmgmt/v1/jobs": {
+      "get": {
+        "tags": [
+          "Job"
+        ],
+        "summary": "Get jobs",
+        "operationId": "GetJobs",
+        "parameters": [
+          {
+            "name": "systemId",
+            "in": "query",
+            "description": "The ID of the system to that the jobs belong",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jid",
+            "in": "query",
+            "description": "The ID of the job",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "The state of the jobs",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/JobState"
+                }
+              ]
+            }
+          },
+          {
+            "name": "function",
+            "in": "query",
+            "description": "The salt function to run on the client",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "How many jobs to skip",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "How many jobs to return",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The jobs that matched the criteria",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Job"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Job"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Job"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "If the request is invalid",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Job"
+        ],
+        "summary": "Create job",
+        "operationId": "CreateJob",
+        "requestBody": {
+          "description": "An instance of NationalInstruments.SystemsManagementService.Model.API.CreateJobRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateJobRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new job that executes functions on target systems."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateJobRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new job that executes functions on target systems."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateJobRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new job that executes functions on target systems."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateJobRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new job that executes functions on target systems."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The job that was created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateJobResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateJobResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateJobResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "If the request is invalid",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "If the user is not authorized to create a job",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/get-jobs-summary": {
+      "get": {
+        "tags": [
+          "Job"
+        ],
+        "summary": "Get jobs summary",
+        "operationId": "GetJobsSummary",
+        "responses": {
+          "200": {
+            "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.JobsSummaryResponse",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobsSummaryResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobsSummaryResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobsSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/query-jobs": {
+      "post": {
+        "tags": [
+          "Job"
+        ],
+        "summary": "Query jobs",
+        "operationId": "QueryJobs",
+        "requestBody": {
+          "description": "An instance of NationalInstruments.SystemsManagementService.Model.API.QueryJobsRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QueryJobsRequest"
+                  }
+                ],
+                "description": "Represents a request to query jobs with filtering, projection, sorting, and paging options."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QueryJobsRequest"
+                  }
+                ],
+                "description": "Represents a request to query jobs with filtering, projection, sorting, and paging options."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QueryJobsRequest"
+                  }
+                ],
+                "description": "Represents a request to query jobs with filtering, projection, sorting, and paging options."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QueryJobsRequest"
+                  }
+                ],
+                "description": "Represents a request to query jobs with filtering, projection, sorting, and paging options."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The list of jobs that match the query",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryJobsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryJobsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryJobsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "If the request is invalid",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/cancel-jobs": {
+      "post": {
+        "tags": [
+          "Job"
+        ],
+        "summary": "Cancel jobs",
+        "operationId": "CancelJobs",
+        "requestBody": {
+          "description": "A list of NationalInstruments.SystemsManagementService.Model.API.CancelJobRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CancelJobRequest"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CancelJobRequest"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CancelJobRequest"
+                }
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CancelJobRequest"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "200": {
+            "description": "The errors that appear while attempting the operation",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "If the request is invalid",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "If the user is not authorized to cancel jobs",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt": {
+      "get": {
+        "tags": [
+          "RootEndpoint"
+        ],
+        "summary": "API information",
+        "operationId": "RootEndpoint",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1": {
+      "get": {
+        "tags": [
+          "RootEndpoint"
+        ],
+        "summary": "API version information",
+        "operationId": "V1",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/materialized/search-systems": {
+      "post": {
+        "tags": [
+          "SearchableSystem"
+        ],
+        "summary": "Advanced system search.",
+        "operationId": "SearchSystems",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SearchSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to search for systems using Lucene-based query syntax."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SearchSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to search for systems using Lucene-based query syntax."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SearchSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to search for systems using Lucene-based query syntax."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SearchSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to search for systems using Lucene-based query syntax."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchSystemsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchSystemsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchSystemsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/query-systems": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Query systems",
+        "operationId": "QuerySystems",
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.QuerySystemsRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QuerySystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to query systems with filtering, projection, sorting, and paging options."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QuerySystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to query systems with filtering, projection, sorting, and paging options."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QuerySystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to query systems with filtering, projection, sorting, and paging options."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QuerySystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to query systems with filtering, projection, sorting, and paging options."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The list of systems matching the query",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemsResponse"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemsResponse"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemsResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/generate-systems-report": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Generate systems report",
+        "operationId": "GenerateSystemsReport",
+        "requestBody": {
+          "description": "An instance of NationalInstruments.SystemsManagementService.Model.API.SystemsReportRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemsReportRequest"
+                  }
+                ],
+                "description": "Model for request containing the report type followed by a query filter that will be applied on systems."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemsReportRequest"
+                  }
+                ],
+                "description": "Model for request containing the report type followed by a query filter that will be applied on systems."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemsReportRequest"
+                  }
+                ],
+                "description": "Model for request containing the report type followed by a query filter that will be applied on systems."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemsReportRequest"
+                  }
+                ],
+                "description": "Model for request containing the report type followed by a query filter that will be applied on systems."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The system report",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/get-pending-systems-summary": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get pending systems summary",
+        "operationId": "GetPendingSystemsSummary",
+        "responses": {
+          "200": {
+            "description": "The pending system summary",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPendingSystemsSummaryResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPendingSystemsSummaryResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPendingSystemsSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/get-systems-summary": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get systems summary",
+        "operationId": "GetSystemsSummary",
+        "responses": {
+          "200": {
+            "description": "The system summary",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemsSummaryResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemsSummaryResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemsSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/get-systems-keys": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get systems keys for all systems",
+        "operationId": "GetAllSystemsKeys",
+        "responses": {
+          "200": {
+            "description": "The system keys",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSystemsKeysResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSystemsKeysResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSystemsKeysResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get keys for a set of systems",
+        "operationId": "GetSystemsKeys",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ListSystemsKeysRequest"
+                  }
+                ],
+                "description": "Represents a request to retrieve the keys for one or more systems."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ListSystemsKeysRequest"
+                  }
+                ],
+                "description": "Represents a request to retrieve the keys for one or more systems."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ListSystemsKeysRequest"
+                  }
+                ],
+                "description": "Represents a request to retrieve the keys for one or more systems."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ListSystemsKeysRequest"
+                  }
+                ],
+                "description": "Represents a request to retrieve the keys for one or more systems."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The system keys",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSystemsKeysResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSystemsKeysResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSystemsKeysResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/manage-systems-keys": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Manage systems keys",
+        "operationId": "ManageSystemsKeys",
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.ManageKeysRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ManageKeysRequest"
+                  }
+                ],
+                "description": "Model for request to perform specific acceptance actions to system keys."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ManageKeysRequest"
+                  }
+                ],
+                "description": "Model for request to perform specific acceptance actions to system keys."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ManageKeysRequest"
+                  }
+                ],
+                "description": "Model for request to perform specific acceptance actions to system keys."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ManageKeysRequest"
+                  }
+                ],
+                "description": "Model for request to perform specific acceptance actions to system keys."
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "200": {
+            "description": "The errors that appear while attempting the operation",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/virtual": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Create virtual system",
+        "operationId": "CreateVirtualSystem",
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.CreateVirtualSystemRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateVirtualSystemRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new virtual system."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateVirtualSystemRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new virtual system."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateVirtualSystemRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new virtual system."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateVirtualSystemRequest"
+                  }
+                ],
+                "description": "Represents a request to create a new virtual system."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The minion ID of the created virtual system",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateVirtualSystemResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateVirtualSystemResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateVirtualSystemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/virtual/generate-system-apikey": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Generate API key for a virtual system",
+        "operationId": "GenerateVirtualSystemApiKey",
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.GenerateSystemApiKeyRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/GenerateSystemApiKeyRequest"
+                  }
+                ],
+                "description": "Model for request for permanent api key to be used by SystemLink Client."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/GenerateSystemApiKeyRequest"
+                  }
+                ],
+                "description": "Model for request for permanent api key to be used by SystemLink Client."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/GenerateSystemApiKeyRequest"
+                  }
+                ],
+                "description": "Model for request for permanent api key to be used by SystemLink Client."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/GenerateSystemApiKeyRequest"
+                  }
+                ],
+                "description": "Model for request for permanent api key to be used by SystemLink Client."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The generated API key",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateSystemApiKeyResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateSystemApiKeyResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateSystemApiKeyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "System not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/systems": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get systems",
+        "operationId": "GetSystems",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "The ID of the system whose metadata to return",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The metadata of the system that matches the ID",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": { }
+                },
+                "example": [
+                  {
+                    "id": "6b70e1df-ae93-4ded-9fe0-dc775732289b",
+                    "alias": "MySystem",
+                    "scanCode": "e20aadfb-91fe-4596-97e8-e8cb67ff786a",
+                    "createdTimestamp": "2026-05-12T11:16:50.9784884Z",
+                    "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                    "connected": {
+                      "lastPresentTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "state": "CONNECTED"
+                      }
+                    },
+                    "grains": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "kernel": "Windows",
+                        "osversion": "10.0.19042.928",
+                        "osmanufacturer": "Microsoft Corporation",
+                        "host": "MyComputer",
+                        "cpuarch": "AMD64",
+                        "deviceclass": "Desktop"
+                      }
+                    },
+                    "status": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "http_connected": true
+                      }
+                    },
+                    "packages": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "ni-apal-errors": {
+                          "arch": "windows_x64",
+                          "description": "NI device driver error code descriptions (infrastructure)\nError code descriptions common to many NI device drivers.",
+                          "displayname": "NI-APAL Error Code Descriptions (infrastructure)",
+                          "displayversion": "2023 Q1",
+                          "group": "Infrastructure",
+                          "packager": "National Instruments <support@ni.com>",
+                          "priority": "standard",
+                          "size": "1184118",
+                          "url": "https://www.ni.com",
+                          "version": "23.0.0.49253-0+f101"
+                        },
+                        "ni-curl": {
+                          "arch": "windows_x64",
+                          "description": "NI Curl provides the build of the \"C URL\" library that is an open-source command line tool and library for transferring data with URL syntax.",
+                          "displayname": "NI Curl",
+                          "displayversion": "21.3.0",
+                          "group": "Infrastructure",
+                          "packager": "National Instruments <support@ni.com>",
+                          "priority": "standard",
+                          "size": "2096594",
+                          "url": "https://www.ni.com",
+                          "version": "21.3.0.49152-0+f0"
+                        }
+                      }
+                    },
+                    "feeds": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "https://download.ni.com/support/nipkg/products/ni-d/ni-digital/23.0/released": [
+                          {
+                            "configurable": true,
+                            "enabled": true,
+                            "name": "ni-digital-2023 Q1-released",
+                            "ni-managed": true,
+                            "uri": "https://download.ni.com/support/nipkg/products/ni-d/ni-digital/23.0/released"
+                          }
+                        ],
+                        "https://download.ni.com/support/nipkg/products/ni-s/ni-sv-toolkit-2021/21.5/released": [
+                          {
+                            "configurable": true,
+                            "enabled": true,
+                            "name": "ni-sv-toolkit-2021-2021-released",
+                            "ni-managed": true,
+                            "uri": "https://download.ni.com/support/nipkg/products/ni-s/ni-sv-toolkit-2021/21.5/released"
+                          }
+                        ]
+                      }
+                    },
+                    "keywords": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": [
+                        "Running",
+                        "InUse"
+                      ]
+                    },
+                    "properties": {
+                      "LastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "RunningTestsVersion": "3.9.2",
+                        "TestStandVersion": "2020"
+                      }
+                    },
+                    "workspace": "6b70e1df-ae93-4ded-9fe0-dc775732289b",
+                    "orgId": "e740733d-da55-4031-b32f-fb7cd8961810",
+                    "removed": false
+                  }
+                ]
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { }
+                },
+                "example": [
+                  {
+                    "id": "6b70e1df-ae93-4ded-9fe0-dc775732289b",
+                    "alias": "MySystem",
+                    "scanCode": "e20aadfb-91fe-4596-97e8-e8cb67ff786a",
+                    "createdTimestamp": "2026-05-12T11:16:50.9784884Z",
+                    "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                    "connected": {
+                      "lastPresentTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "state": "CONNECTED"
+                      }
+                    },
+                    "grains": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "kernel": "Windows",
+                        "osversion": "10.0.19042.928",
+                        "osmanufacturer": "Microsoft Corporation",
+                        "host": "MyComputer",
+                        "cpuarch": "AMD64",
+                        "deviceclass": "Desktop"
+                      }
+                    },
+                    "status": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "http_connected": true
+                      }
+                    },
+                    "packages": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "ni-apal-errors": {
+                          "arch": "windows_x64",
+                          "description": "NI device driver error code descriptions (infrastructure)\nError code descriptions common to many NI device drivers.",
+                          "displayname": "NI-APAL Error Code Descriptions (infrastructure)",
+                          "displayversion": "2023 Q1",
+                          "group": "Infrastructure",
+                          "packager": "National Instruments <support@ni.com>",
+                          "priority": "standard",
+                          "size": "1184118",
+                          "url": "https://www.ni.com",
+                          "version": "23.0.0.49253-0+f101"
+                        },
+                        "ni-curl": {
+                          "arch": "windows_x64",
+                          "description": "NI Curl provides the build of the \"C URL\" library that is an open-source command line tool and library for transferring data with URL syntax.",
+                          "displayname": "NI Curl",
+                          "displayversion": "21.3.0",
+                          "group": "Infrastructure",
+                          "packager": "National Instruments <support@ni.com>",
+                          "priority": "standard",
+                          "size": "2096594",
+                          "url": "https://www.ni.com",
+                          "version": "21.3.0.49152-0+f0"
+                        }
+                      }
+                    },
+                    "feeds": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "https://download.ni.com/support/nipkg/products/ni-d/ni-digital/23.0/released": [
+                          {
+                            "configurable": true,
+                            "enabled": true,
+                            "name": "ni-digital-2023 Q1-released",
+                            "ni-managed": true,
+                            "uri": "https://download.ni.com/support/nipkg/products/ni-d/ni-digital/23.0/released"
+                          }
+                        ],
+                        "https://download.ni.com/support/nipkg/products/ni-s/ni-sv-toolkit-2021/21.5/released": [
+                          {
+                            "configurable": true,
+                            "enabled": true,
+                            "name": "ni-sv-toolkit-2021-2021-released",
+                            "ni-managed": true,
+                            "uri": "https://download.ni.com/support/nipkg/products/ni-s/ni-sv-toolkit-2021/21.5/released"
+                          }
+                        ]
+                      }
+                    },
+                    "keywords": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": [
+                        "Running",
+                        "InUse"
+                      ]
+                    },
+                    "properties": {
+                      "LastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "RunningTestsVersion": "3.9.2",
+                        "TestStandVersion": "2020"
+                      }
+                    },
+                    "workspace": "6b70e1df-ae93-4ded-9fe0-dc775732289b",
+                    "orgId": "e740733d-da55-4031-b32f-fb7cd8961810",
+                    "removed": false
+                  }
+                ]
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { }
+                },
+                "example": [
+                  {
+                    "id": "6b70e1df-ae93-4ded-9fe0-dc775732289b",
+                    "alias": "MySystem",
+                    "scanCode": "e20aadfb-91fe-4596-97e8-e8cb67ff786a",
+                    "createdTimestamp": "2026-05-12T11:16:50.9784884Z",
+                    "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                    "connected": {
+                      "lastPresentTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "state": "CONNECTED"
+                      }
+                    },
+                    "grains": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "kernel": "Windows",
+                        "osversion": "10.0.19042.928",
+                        "osmanufacturer": "Microsoft Corporation",
+                        "host": "MyComputer",
+                        "cpuarch": "AMD64",
+                        "deviceclass": "Desktop"
+                      }
+                    },
+                    "status": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "http_connected": true
+                      }
+                    },
+                    "packages": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "ni-apal-errors": {
+                          "arch": "windows_x64",
+                          "description": "NI device driver error code descriptions (infrastructure)\nError code descriptions common to many NI device drivers.",
+                          "displayname": "NI-APAL Error Code Descriptions (infrastructure)",
+                          "displayversion": "2023 Q1",
+                          "group": "Infrastructure",
+                          "packager": "National Instruments <support@ni.com>",
+                          "priority": "standard",
+                          "size": "1184118",
+                          "url": "https://www.ni.com",
+                          "version": "23.0.0.49253-0+f101"
+                        },
+                        "ni-curl": {
+                          "arch": "windows_x64",
+                          "description": "NI Curl provides the build of the \"C URL\" library that is an open-source command line tool and library for transferring data with URL syntax.",
+                          "displayname": "NI Curl",
+                          "displayversion": "21.3.0",
+                          "group": "Infrastructure",
+                          "packager": "National Instruments <support@ni.com>",
+                          "priority": "standard",
+                          "size": "2096594",
+                          "url": "https://www.ni.com",
+                          "version": "21.3.0.49152-0+f0"
+                        }
+                      }
+                    },
+                    "feeds": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "https://download.ni.com/support/nipkg/products/ni-d/ni-digital/23.0/released": [
+                          {
+                            "configurable": true,
+                            "enabled": true,
+                            "name": "ni-digital-2023 Q1-released",
+                            "ni-managed": true,
+                            "uri": "https://download.ni.com/support/nipkg/products/ni-d/ni-digital/23.0/released"
+                          }
+                        ],
+                        "https://download.ni.com/support/nipkg/products/ni-s/ni-sv-toolkit-2021/21.5/released": [
+                          {
+                            "configurable": true,
+                            "enabled": true,
+                            "name": "ni-sv-toolkit-2021-2021-released",
+                            "ni-managed": true,
+                            "uri": "https://download.ni.com/support/nipkg/products/ni-s/ni-sv-toolkit-2021/21.5/released"
+                          }
+                        ]
+                      }
+                    },
+                    "keywords": {
+                      "lastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": [
+                        "Running",
+                        "InUse"
+                      ]
+                    },
+                    "properties": {
+                      "LastUpdatedTimestamp": "2026-05-12T11:16:50.9784884Z",
+                      "data": {
+                        "RunningTestsVersion": "3.9.2",
+                        "TestStandVersion": "2020"
+                      }
+                    },
+                    "workspace": "6b70e1df-ae93-4ded-9fe0-dc775732289b",
+                    "orgId": "e740733d-da55-4031-b32f-fb7cd8961810",
+                    "removed": false
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/remove-systems": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Remove systems",
+        "operationId": "RemoveSystems",
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.RemoveSystemsRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RemoveSystemsRequest"
+                  }
+                ],
+                "description": "Model for request to unregister systems from the server."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RemoveSystemsRequest"
+                  }
+                ],
+                "description": "Model for request to unregister systems from the server."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RemoveSystemsRequest"
+                  }
+                ],
+                "description": "Model for request to unregister systems from the server."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RemoveSystemsRequest"
+                  }
+                ],
+                "description": "Model for request to unregister systems from the server."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The job ID of the job to remove the systems and the IDs of the removed systems",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoveSystemsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoveSystemsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoveSystemsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/update-systems": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Update systems metadata",
+        "operationId": "UpdateSystemsMetadata",
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.UpdateSystemsRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to update information for one or more managed systems."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to update information for one or more managed systems."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to update information for one or more managed systems."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateSystemsRequest"
+                  }
+                ],
+                "description": "Represents a request to update information for one or more managed systems."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The errors that may have appeared while attempting the operation",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nisysmgmt/v1/systems/managed/{id}": {
+      "patch": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Update system metadata",
+        "operationId": "UpdateSystemMetadata",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the system to be updated",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "An instance of a NationalInstruments.SystemsManagementService.Model.API.SystemPatchRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemPatchRequest"
+                  }
+                ],
+                "description": "Represents a request to update properties of a managed system."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemPatchRequest"
+                  }
+                ],
+                "description": "Represents a request to update properties of a managed system."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemPatchRequest"
+                  }
+                ],
+                "description": "Represents a request to update properties of a managed system."
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SystemPatchRequest"
+                  }
+                ],
+                "description": "Represents a request to update properties of a managed system."
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "200": {
+            "description": "The errors that appear while attempting the operation",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdvancedGrains": {
+        "type": "object",
+        "properties": {
+          "nilrt_system_image_installed_time": {
+            "type": "string",
+            "description": "The timestamp when the NI Linux Real-Time system image was installed.",
+            "nullable": true,
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "saltversion": {
+            "type": "string",
+            "description": "The version of the Salt agent running on the managed system.",
+            "nullable": true,
+            "example": "3006.1"
+          },
+          "osfinger": {
+            "type": "string",
+            "description": "The OS fingerprint string identifying the operating system and version.",
+            "nullable": true,
+            "example": "NI Linux Real-Time 10"
+          },
+          "health_monitoring_retention_type": {
+            "type": "string",
+            "description": "The retention type for health monitoring data.",
+            "nullable": true,
+            "example": "duration"
+          },
+          "nisysapi_enabled": {
+            "type": "boolean",
+            "description": "Whether the NI System API is enabled on the managed system.",
+            "nullable": true,
+            "example": true
+          },
+          "lsb_distrib_description": {
+            "type": "string",
+            "description": "The LSB (Linux Standard Base) distribution description.",
+            "nullable": true,
+            "example": "NI Linux Real-Time 10.0"
+          },
+          "asset_health_monitoring_enabled": {
+            "type": "boolean",
+            "description": "Whether asset health monitoring is enabled.",
+            "nullable": true,
+            "example": false
+          },
+          "kernel": {
+            "type": "string",
+            "description": "The kernel name of the operating system.",
+            "nullable": true,
+            "example": "Linux"
+          },
+          "kernelversion": {
+            "type": "string",
+            "description": "The kernel version string.",
+            "nullable": true,
+            "example": "#1 SMP PREEMPT_RT"
+          },
+          "lsb_distrib_id": {
+            "type": "string",
+            "description": "The LSB distribution identifier.",
+            "nullable": true,
+            "example": "nilrt"
+          },
+          "systemlink_workspace": {
+            "type": "string",
+            "description": "The SystemLink workspace associated with the managed system.",
+            "nullable": true,
+            "example": "default"
+          },
+          "nodename": {
+            "type": "string",
+            "description": "The network node name (hostname) of the managed system.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4"
+          },
+          "deviceclass": {
+            "type": "string",
+            "description": "The NI device class of the managed system.",
+            "nullable": true,
+            "example": "cRIO"
+          },
+          "asset_health_monitoring_interval": {
+            "type": "integer",
+            "description": "The polling interval, in seconds, for asset health monitoring.",
+            "format": "int64",
+            "nullable": true,
+            "example": 60
+          },
+          "host": {
+            "type": "string",
+            "description": "The hostname of the managed system.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4"
+          },
+          "ip_gw": {
+            "type": "boolean",
+            "description": "Whether an IPv4 default gateway is configured.",
+            "nullable": true,
+            "example": true
+          },
+          "biosreleasedate": {
+            "type": "string",
+            "description": "The BIOS release date.",
+            "nullable": true,
+            "example": "01/01/2024"
+          },
+          "lsb_distrib_codename": {
+            "type": "string",
+            "description": "The LSB distribution codename.",
+            "nullable": true,
+            "example": "nilrt"
+          },
+          "lsb_distrib_release": {
+            "type": "string",
+            "description": "The LSB distribution release version.",
+            "nullable": true,
+            "example": "10.0"
+          },
+          "biosversion": {
+            "type": "string",
+            "description": "The BIOS firmware version.",
+            "nullable": true,
+            "example": "1.2.3"
+          },
+          "health_monitoring_retention_duration_days": {
+            "type": "integer",
+            "description": "The number of days to retain health monitoring data.",
+            "format": "int64",
+            "nullable": true,
+            "example": 30
+          },
+          "nilrt_system_image_id": {
+            "type": "string",
+            "description": "The identifier of the NI Linux Real-Time system image.",
+            "nullable": true,
+            "example": "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+          },
+          "uuid": {
+            "type": "string",
+            "description": "The universally unique identifier of the managed system.",
+            "nullable": true,
+            "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
+          "server_id": {
+            "type": "integer",
+            "description": "The Salt server (master) identifier.",
+            "format": "int64",
+            "nullable": true,
+            "example": 1234567890
+          },
+          "cpu_model": {
+            "type": "string",
+            "description": "The CPU model name.",
+            "nullable": true,
+            "example": "Intel(R) Atom(TM) E3940 @ 1.60GHz"
+          },
+          "health_monitoring_interval": {
+            "type": "integer",
+            "description": "The polling interval, in seconds, for health monitoring.",
+            "format": "int64",
+            "nullable": true,
+            "example": 60
+          },
+          "pythonexecutable": {
+            "type": "string",
+            "description": "The path to the Python executable used by Salt.",
+            "nullable": true,
+            "example": "/usr/bin/python3"
+          },
+          "oscodename": {
+            "type": "string",
+            "description": "The operating system release codename.",
+            "nullable": true,
+            "example": "nilrt"
+          },
+          "os": {
+            "type": "string",
+            "description": "The operating system name.",
+            "nullable": true,
+            "example": "NILinuxRT"
+          },
+          "kernelrelease": {
+            "type": "string",
+            "description": "The full kernel release string.",
+            "nullable": true,
+            "example": "6.1.46-rt14-ni-12.0.0f0"
+          },
+          "shell": {
+            "type": "string",
+            "description": "The default shell path on the managed system.",
+            "nullable": true,
+            "example": "/bin/sh"
+          },
+          "domain": {
+            "type": "string",
+            "description": "The DNS domain name of the managed system.",
+            "nullable": true,
+            "example": "corp.example.com"
+          },
+          "productcode": {
+            "type": "string",
+            "description": "The NI product code of the managed device.",
+            "nullable": true,
+            "example": "0x76D6"
+          },
+          "health_monitoring_retention_max_history_count": {
+            "type": "integer",
+            "description": "The maximum number of health monitoring history records to retain.",
+            "format": "int64",
+            "nullable": true,
+            "example": 1000
+          },
+          "health_monitoring_enabled": {
+            "type": "boolean",
+            "description": "Whether health monitoring is enabled.",
+            "nullable": true,
+            "example": true
+          },
+          "osmajorrelease": {
+            "type": "integer",
+            "description": "The major version number of the operating system release.",
+            "format": "int64",
+            "nullable": true,
+            "example": 10
+          },
+          "nilrt_system_image_description": {
+            "type": "string",
+            "description": "The description of the NI Linux Real-Time system image.",
+            "nullable": true,
+            "example": "NI Linux Real-Time 10.0"
+          },
+          "ipv4": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of IPv4 addresses assigned to the managed system.",
+            "nullable": true,
+            "example": [
+              "192.168.1.100"
+            ]
+          },
+          "zmqversion": {
+            "type": "string",
+            "description": "The ZeroMQ library version used by Salt for messaging.",
+            "nullable": true,
+            "example": "4.3.4"
+          },
+          "id": {
+            "type": "string",
+            "description": "The Salt minion identifier of the managed system.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4"
+          },
+          "osservicepack": {
+            "type": "string",
+            "description": "The operating system service pack level (Windows).",
+            "nullable": true,
+            "example": ""
+          },
+          "osversion": {
+            "type": "string",
+            "description": "The full operating system version string.",
+            "nullable": true,
+            "example": "10.0.19045"
+          },
+          "systemlink_publish_sysapi_assets": {
+            "type": "boolean",
+            "description": "Whether to publish NI System API assets to SystemLink.",
+            "nullable": true,
+            "example": true
+          },
+          "motherboard": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsMotherboard"
+              }
+            ],
+            "description": "The motherboard hardware information.",
+            "nullable": true
+          },
+          "osmanufacturer": {
+            "type": "string",
+            "description": "The operating system manufacturer (Windows).",
+            "nullable": true,
+            "example": "Microsoft Corporation"
+          },
+          "num_gpus": {
+            "type": "integer",
+            "description": "The number of GPUs detected on the managed system.",
+            "format": "int64",
+            "nullable": true,
+            "example": 1
+          },
+          "num_cpus": {
+            "type": "integer",
+            "description": "The number of CPU cores available on the managed system.",
+            "format": "int64",
+            "nullable": true,
+            "example": 4
+          },
+          "fqdns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of fully qualified domain names for the managed system.",
+            "nullable": true,
+            "example": [
+              "NI-cRIO-9068-01A2B3C4.corp.example.com"
+            ]
+          },
+          "ip_interfaces": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            },
+            "description": "A dictionary mapping network interface names to their associated IP addresses.",
+            "nullable": true,
+            "example": {
+              "eth0": [
+                "192.168.1.100"
+              ]
+            }
+          },
+          "saltversioninfo": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "The Salt version as a list of numeric components.",
+            "nullable": true,
+            "example": [
+              3006,
+              1
+            ]
+          },
+          "swap_total": {
+            "type": "integer",
+            "description": "The total swap space in megabytes.",
+            "format": "int64",
+            "nullable": true,
+            "example": 0
+          },
+          "saltpath": {
+            "type": "string",
+            "description": "The file system path to the Salt installation.",
+            "nullable": true,
+            "example": "/opt/salt/lib/python3/site-packages/salt"
+          },
+          "uid": {
+            "type": "integer",
+            "description": "The user ID of the Salt process.",
+            "format": "int64",
+            "nullable": true,
+            "example": 0
+          },
+          "SSDs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of solid-state drive device names.",
+            "nullable": true,
+            "example": [
+              "sda"
+            ]
+          },
+          "pythonpath": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The Python module search paths used by Salt.",
+            "nullable": true,
+            "example": [
+              "/opt/salt/lib/python3/site-packages"
+            ]
+          },
+          "cpu_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of CPU feature flags.",
+            "nullable": true,
+            "example": [
+              "sse",
+              "sse2",
+              "aes",
+              "avx"
+            ]
+          },
+          "init": {
+            "type": "string",
+            "description": "The init system used by the operating system (e.g., systemd).",
+            "nullable": true,
+            "example": "systemd"
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of disk device names.",
+            "nullable": true,
+            "example": [
+              "sda",
+              "sdb"
+            ]
+          },
+          "cwd": {
+            "type": "string",
+            "description": "The current working directory of the Salt process.",
+            "nullable": true,
+            "example": "/"
+          },
+          "mem_total": {
+            "type": "integer",
+            "description": "The total physical memory in megabytes.",
+            "format": "int64",
+            "nullable": true,
+            "example": 1994
+          },
+          "username": {
+            "type": "string",
+            "description": "The username under which the Salt process is running.",
+            "nullable": true,
+            "example": "root"
+          },
+          "ps": {
+            "type": "string",
+            "description": "The command used to list running processes on the managed system.",
+            "nullable": true,
+            "example": "ps -efHww"
+          },
+          "osrelease_info": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "The OS release version as a list of numeric components.",
+            "nullable": true,
+            "example": [
+              10,
+              0
+            ]
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "The unique machine identifier.",
+            "nullable": true,
+            "example": "a1b2c3d4e5f67890abcdef1234567890"
+          },
+          "pythonversion": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The Python version components used by Salt.",
+            "nullable": true,
+            "example": [
+              "3",
+              "10",
+              "12"
+            ]
+          },
+          "fqdn_ip6": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of IPv6 addresses resolved from the system's FQDN.",
+            "nullable": true,
+            "example": [
+              "fe80::280:2fff:fe01:a2b3"
+            ]
+          },
+          "fqdn_ip4": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of IPv4 addresses resolved from the system's FQDN.",
+            "nullable": true,
+            "example": [
+              "192.168.1.100"
+            ]
+          },
+          "gid": {
+            "type": "integer",
+            "description": "The group ID of the Salt process.",
+            "format": "int64",
+            "nullable": true,
+            "example": 0
+          },
+          "zfs_support": {
+            "type": "boolean",
+            "description": "Whether ZFS filesystem support is available.",
+            "nullable": true,
+            "example": false
+          },
+          "ip6_gw": {
+            "type": "string",
+            "description": "The IPv6 default gateway address.",
+            "nullable": true,
+            "example": "fe80::1"
+          },
+          "minion_blackout_whitelist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of Salt functions allowed during minion blackout mode.",
+            "nullable": true,
+            "example": [
+              "test.ping"
+            ]
+          },
+          "virtual": {
+            "type": "string",
+            "description": "The virtualization type (e.g., physical, VirtualBox, VMware).",
+            "nullable": true,
+            "example": "physical"
+          },
+          "resetsource": {
+            "type": "string",
+            "description": "The source of the last system reset.",
+            "nullable": true,
+            "example": "Software"
+          },
+          "groupname": {
+            "type": "string",
+            "description": "The group name under which the Salt process is running.",
+            "nullable": true,
+            "example": "root"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The configured timezone of the managed system.",
+            "nullable": true,
+            "example": "UTC"
+          },
+          "ipv6": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of IPv6 addresses assigned to the managed system.",
+            "nullable": true,
+            "example": [
+              "fe80::280:2fff:fe01:a2b3"
+            ]
+          },
+          "pid": {
+            "type": "integer",
+            "description": "The process ID of the Salt minion.",
+            "format": "int64",
+            "nullable": true,
+            "example": 12345
+          },
+          "windowsdomain": {
+            "type": "string",
+            "description": "The Windows domain the managed system belongs to.",
+            "nullable": true,
+            "example": "WORKGROUP"
+          },
+          "windowsdomaintype": {
+            "type": "string",
+            "description": "The type of Windows domain membership.",
+            "nullable": true,
+            "example": "Workgroup"
+          },
+          "ip4_gw": {
+            "type": "string",
+            "description": "The IPv4 default gateway address.",
+            "nullable": true,
+            "example": "192.168.1.1"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the advanced grains (system facts and attributes) collected from managed systems via Salt.\nGrains include hardware, operating system, network, and NI-specific details about managed devices."
+      },
+      "BaseResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HttpError"
+              }
+            ],
+            "description": "Gets or sets an error to include in the response.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a basic response object containing an optional error."
+      },
+      "CancelJobRequest": {
+        "type": "object",
+        "properties": {
+          "jid": {
+            "type": "string",
+            "description": "The job ID of the job to cancel.",
+            "nullable": true,
+            "example": "54af4b95-ea89-48df-b21f-dddf56083476"
+          },
+          "systemId": {
+            "type": "string",
+            "description": "The system ID that the job to cancel targets.",
+            "nullable": true,
+            "example": "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to cancel a running job on a target system."
+      },
+      "CreateJobRequest": {
+        "type": "object",
+        "properties": {
+          "arg": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { }
+            },
+            "description": "List of arguments to the functions specified in the \"fun\" property.",
+            "nullable": true,
+            "example": [
+              [
+                "A description"
+              ]
+            ]
+          },
+          "tgt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of system IDs on which to run the job.",
+            "nullable": true,
+            "example": [
+              "HVM_domU--SN-ec200972-eeca-062e-5bf5-017a25451b39--MAC-0A-E1-20-D6-96-2B"
+            ]
+          },
+          "fun": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Functions contained in the job.",
+            "nullable": true,
+            "example": [
+              "system.set_computer_desc"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "nullable": true
+            },
+            "description": "Additional information of the job.",
+            "nullable": true,
+            "example": {
+              "queued": true,
+              "refresh_minion_cache": {
+                "grains": true
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to create a new job that executes functions on target systems."
+      },
+      "CreateJobResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HttpError"
+              }
+            ],
+            "description": "Gets or sets an error to include in the response.",
+            "nullable": true
+          },
+          "jid": {
+            "type": "string",
+            "description": "The ID of the job.",
+            "nullable": true,
+            "example": "d762dfad-f644-4470-8ecd-6b9e0769e22d"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "nullable": true
+            },
+            "description": "The metadata of the job.",
+            "nullable": true,
+            "example": {
+              "queued": true,
+              "refresh_minion_cache": {
+                "grains": true
+              },
+              "user_id": "a-user-id",
+              "user_login": "John Doe",
+              "orgId": "an-org-id",
+              "fun": [
+                null,
+                {
+                  "_update_minion_db_col_root": "grains.data",
+                  "_update_minion_db_strip_data_on_success": true
+                }
+              ]
+            }
+          },
+          "arg": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { }
+            },
+            "description": "The arguments of the salt functions contained in the job.",
+            "nullable": true,
+            "example": [
+              [
+                "A description"
+              ]
+            ]
+          },
+          "tgt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The target systems of the job.",
+            "nullable": true,
+            "example": [
+              "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51"
+            ]
+          },
+          "fun": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The salt functions of the job.",
+            "nullable": true,
+            "example": [
+              "system.set_computer_desc",
+              "nisysmgmt.grains_items"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the response returned after creating a new job."
+      },
+      "CreateVirtualSystemRequest": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "description": "Alias of the virtual system",
+            "nullable": true,
+            "example": "MyVirtualSystem"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "Workspace to create the virtual system in",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          },
+          "locationId": {
+            "type": "string",
+            "description": "Location to create the virtual system in",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to create a new virtual system."
+      },
+      "CreateVirtualSystemResponse": {
+        "type": "object",
+        "properties": {
+          "minionId": {
+            "type": "string",
+            "description": "Id of the virtual system",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the response returned after creating a virtual system."
+      },
+      "FailedUnregisterRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the system on which unregister operation failed.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4"
+          },
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HttpError"
+              }
+            ],
+            "description": "Represents the standard error structure.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a failed attempt to unregister a managed system."
+      },
+      "GenerateSystemApiKeyRequest": {
+        "type": "object",
+        "properties": {
+          "systemId": {
+            "type": "string",
+            "description": "A string representing the system ID for which to generated the API key.",
+            "nullable": true,
+            "example": "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for request for permanent api key to be used by SystemLink Client."
+      },
+      "GenerateSystemApiKeyResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HttpError"
+              }
+            ],
+            "description": "Gets or sets an error to include in the response.",
+            "nullable": true
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "Permanent api key",
+            "nullable": true,
+            "example": "gcm7LNGO7-b13gJNQnckgbG4Hd142NMSmhPPqTu2qb"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for permanent api key response for SystemLink Client to use when communicating with salt master."
+      },
+      "GetPendingSystemsSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "pendingCount": {
+            "type": "integer",
+            "description": "The number of systems pending approval to connect to the server.",
+            "format": "int64",
+            "example": 5
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for summary information about the systems attempting to connect to the server but aren't accepted yet."
+      },
+      "GetSystemsKeysResponse": {
+        "type": "object",
+        "properties": {
+          "systemsPending": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "An object of system ID to key pairs that are pending approval or rejection. Keys may be pending when they are not pre-seeded via the automated registration process and attempt to connect to the master.",
+            "nullable": true,
+            "example": {
+              "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsEKXgqqHjU93r5LL4SeE\nCEjCtlUzQQBJ73tgmXIGyvDNo9FaOuw1yM+FAD/FSuoX9fwMuLXD52etaImZGV4b\nUrGy7mWiRzTa1U20/Jt2G/IwSowM5zHdpCWXKrnAi0talC5/XUSs3qYpuI8FQaVi\nG5Wilyddj5GY3VLxPBAvLd6Q0gMBb0HhZ5QR4f6Nw7bpwtVBkHdlh95eDXw/w9Zp\n0cAui6tkXBXtVKECRqaTjNa0UBcUrXKLDnf20ILTuYUiMcW+FRLLOLmpBFvJnxW/\nCY0htWHyeM1vY8mUSu6UKrJEa+TZ6EhRGzBkcV27y64hXD5RBKxdmE45pppHjTyl\n0QIDAQAB\n-----END PUBLIC KEY-----"
+            }
+          },
+          "systemsDenied": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "An object of system ID to key pairs that have been denied. A key is denied when a system is trying to connect the master with a different key than the one that is accepted. This can occur if two systems have the same ID or if a key is removed from a system.",
+            "nullable": true,
+            "example": {
+              "30BFS51M16--SN-S4LT7442--MAC-A4-AE-11-11-0F-B2": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2yTEUog12AX1wM5Vfr15\nIr37JZK2Oeks47mDDdivuAfZv28ah2RpYqcCalZ7ozcKFrT+B7T66fBk2R+TzSoI\nEX9FA6AqkF/6DLQGckxOx49Ir0ulG0INB3pYSC7TsW8uIrmCQdAKK7hIYghAUEGw\nvqNJs34eS1F26p/ej/uErzDrbuluQpMRArpe0CvNQGPtdh4vTKLujiQoAdjFvLMg\n4smFE9fcFEYb4OsSlpZsCeXq1jTJL6mp95iR4yd/iO40G7/RyoD+xWeM0hgqB0XT\ntmsYc6HdHbLeHy5UPmYocFnbPJxwfdno6q9bpgV/fT1y5mga/8yaxj44bCyoxQcS\n1wIDAQAB\n-----END PUBLIC KEY-----"
+            }
+          },
+          "systemsApproved": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "An object of system ID to key pairs that have been approved. These could have been approved explicitly by the user or pre-seeded via the automated registration process.",
+            "nullable": true,
+            "example": {
+              "HVM_domU--SN-ec2c5434-6181-b837-fdd3-21d8d9478227--MAC-0E-7A-04-25-97-43": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqisA5iVwbwCfYiQHQAlT\nr5iqr0Gyws6XXft2LvtHbdDV09OuxQ1IJdf+B/xWOCEzCn+Flh9JGxKxGP/7IOiK\nH//6TkD3owtpqjnVOW0wbu2WOfnpsCMMo+IlCQk03CBhcrdSg5y6IGTIsgciqyRU\nD2NqYDGbabmEJ2xByj4REiq/PirNkdu6i2mXHDvZCCiTCUQOouj9Yq8Azl6ok6IL\n5cOLaLfaTUgXP3osjrjJuMBuAHlRuWVXSnA2zZ0oquZeXC80H/S7xmiKnfPivPQe\nsddnztHjkvJe5GVHM0AbsDxal1jcf22pgGqo3kFBOPuuQYe6h6dkOwNWtEB+y7ao\nfwIDAQAB\n-----END PUBLIC KEY-----"
+            }
+          },
+          "systemsRejected": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "An object of system ID to key pairs that have been rejected. Keys are rejected explicitly by the user.",
+            "nullable": true,
+            "example": {
+              "HVM_domU--SN-ec2c5434-6181-b837-fdd3-21d8d9478227--MAC-0E-7A-04-25-97-43": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtIPmfDCJLz3r9kybnOma\ng+PV8dhc4qmzyM9+koId6fmTdEcMXa3pURfMqlFJ3iFU+m980Pj0/58LeH/oXJyl\n93SfNLEyk7iJmGJsKYYMYUkhPLpwgUIrEMThpi5aTTKaQfWdFv+vLUTG097qytDE\n0N0Z8ZqFEn7+OGxddu8Pc+3EobnxUmYCTrhbkRx6kNzmlfsrHZ22Nzf001RxOL+o\nUWEpJlxOllna1vkthdNu3+bBjW8+1v8CAFcolndwy2udiXKM54b5tTenLu1jdIeB\nuY4c+N8myu8q0/Rrmpg5yhdXH9L2+EVP6IpiUg5NEdSxkCkTax0LWY94bC3yiOxl\n1wIDAQAB\n-----END PUBLIC KEY-----"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for an object containing pending, denied, approved, and rejected system keys. If there are no entries in a given category, then the key representing that category is omitted. The value for the keys is in itself a dictionary, with the key representing the system ID and the value the public authorization key used."
+      },
+      "GrainsLocaleInfo": {
+        "type": "object",
+        "properties": {
+          "defaultEncoding": {
+            "type": "string",
+            "description": "The default character encoding configured on the system.",
+            "nullable": true,
+            "example": "UTF-8"
+          },
+          "defaultLanguage": {
+            "type": "string",
+            "description": "The default language configured on the system.",
+            "nullable": true,
+            "example": "en_US"
+          },
+          "detectedEncoding": {
+            "type": "string",
+            "description": "The character encoding detected on the system.",
+            "nullable": true,
+            "example": "UTF-8"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The timezone configured on the system.",
+            "nullable": true,
+            "example": "UTC"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the locale and regional settings collected from a managed system."
+      },
+      "GrainsMotherboard": {
+        "type": "object",
+        "properties": {
+          "productname": {
+            "type": "string",
+            "description": "The product name of the motherboard.",
+            "nullable": true,
+            "example": "NI sbRIO-9651"
+          },
+          "serialnumber": {
+            "type": "string",
+            "description": "The serial number of the motherboard.",
+            "nullable": true,
+            "example": "01A2B3C4"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents motherboard information collected from a managed system."
+      },
+      "GrainsNetworkSettings": {
+        "type": "object",
+        "properties": {
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GrainsNetworkSettingsInterface"
+            },
+            "description": "The collection of network interfaces configured on the system.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents network configuration settings collected from a managed system."
+      },
+      "GrainsNetworkSettingsInterface": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The display label of the network interface.",
+            "nullable": true,
+            "example": "eth0"
+          },
+          "connectionid": {
+            "type": "string",
+            "description": "The connection identifier for the network interface.",
+            "nullable": true,
+            "example": "Wired connection 1"
+          },
+          "hwaddr": {
+            "type": "string",
+            "description": "The hardware (MAC) address of the network interface.",
+            "nullable": true,
+            "example": "00:80:2F:01:A2:B3"
+          },
+          "up": {
+            "type": "boolean",
+            "description": "Whether the network interface is up.",
+            "nullable": true,
+            "example": true
+          },
+          "ipv4": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsNetworkSettingsInterfaceIpv4"
+              }
+            ],
+            "description": "The IPv4 configuration for the network interface.",
+            "nullable": true
+          },
+          "ipv6": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsNetworkSettingsInterfaceIpv6"
+              }
+            ],
+            "description": "The IPv6 configuration for the network interface.",
+            "nullable": true
+          },
+          "ethercat": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsNetworkSettingsInterfaceEthercat"
+              }
+            ],
+            "description": "The EtherCAT configuration for the network interface.",
+            "nullable": true
+          },
+          "supported_adapter_modes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The adapter modes supported by the network interface.",
+            "nullable": true,
+            "example": [
+              "tcpip",
+              "ethercat"
+            ]
+          },
+          "adapter_mode": {
+            "type": "string",
+            "description": "The current adapter mode of the network interface.",
+            "nullable": true,
+            "example": "tcpip"
+          },
+          "wireless": {
+            "type": "boolean",
+            "description": "Whether the network interface is wireless.",
+            "nullable": true,
+            "example": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a network interface and its configuration on a managed system."
+      },
+      "GrainsNetworkSettingsInterfaceEthercat": {
+        "type": "object",
+        "properties": {
+          "masterid": {
+            "type": "string",
+            "description": "The EtherCAT master identifier for the interface.",
+            "nullable": true,
+            "example": "0"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents EtherCAT protocol settings for a network interface on a managed system."
+      },
+      "GrainsNetworkSettingsInterfaceIpv4": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The IPv4 address assigned to the interface.",
+            "nullable": true,
+            "example": "192.168.1.100"
+          },
+          "netmask": {
+            "type": "string",
+            "description": "The subnet mask for the IPv4 address.",
+            "nullable": true,
+            "example": "255.255.255.0"
+          },
+          "gateway": {
+            "type": "string",
+            "description": "The default gateway for IPv4 traffic.",
+            "nullable": true,
+            "example": "192.168.1.1"
+          },
+          "dns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of DNS server addresses for IPv4.",
+            "nullable": true,
+            "example": [
+              "192.168.1.1"
+            ]
+          },
+          "requestmode": {
+            "type": "string",
+            "description": "The address request mode (e.g., DHCP or static).",
+            "nullable": true,
+            "example": "dhcp_linklocal"
+          },
+          "supportedrequestmodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The address request modes supported by the interface.",
+            "nullable": true,
+            "example": [
+              "dhcp_linklocal",
+              "static",
+              "dhcp_only"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the IPv4 configuration of a network interface on a managed system."
+      },
+      "GrainsNetworkSettingsInterfaceIpv6": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The IPv6 address assigned to the interface.",
+            "nullable": true,
+            "example": "fe80::280:2fff:fe01:a2b3"
+          },
+          "netmask": {
+            "type": "string",
+            "description": "The subnet mask for the IPv6 address.",
+            "nullable": true,
+            "example": "64"
+          },
+          "gateway": {
+            "type": "string",
+            "description": "The default gateway for IPv6 traffic.",
+            "nullable": true,
+            "example": "fe80::1"
+          },
+          "dns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of DNS server addresses for IPv6.",
+            "nullable": true,
+            "example": [
+              "fe80::1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the IPv6 configuration of a network interface on a managed system."
+      },
+      "GrainsStartupSettings": {
+        "type": "object",
+        "properties": {
+          "ConsoleOut": {
+            "type": "string",
+            "description": "The console output mode at startup.",
+            "nullable": true,
+            "example": "Enabled"
+          },
+          "EmbeddedUI": {
+            "type": "string",
+            "description": "The embedded UI mode at startup.",
+            "nullable": true,
+            "example": "Enabled"
+          },
+          "LabVIEWAccess": {
+            "type": "string",
+            "description": "The LabVIEW remote access setting at startup.",
+            "nullable": true,
+            "example": "Enabled"
+          },
+          "NoApp": {
+            "type": "string",
+            "description": "Whether the RT application is disabled at startup.",
+            "nullable": true,
+            "example": "False"
+          },
+          "NoFPGAApp": {
+            "type": "string",
+            "description": "Whether the FPGA application is disabled at startup.",
+            "nullable": true,
+            "example": "False"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the startup configuration settings collected from a managed NI Real-Time system."
+      },
+      "HttpError": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Gets the fully-qualified name that identifies the error code, such as\nthe output of M:NationalInstruments.SystemLink.ServiceBase.ErrorHandling.ErrorCode.ToString.",
+            "nullable": true,
+            "example": "Skyline.UnknownWorkspace"
+          },
+          "code": {
+            "type": "integer",
+            "description": "Gets the optional NationalInstruments.SystemLink.ServiceBase.ErrorHandling.ErrorCode.NumericCode (not HTTP status code)\nthat identifies the error code.",
+            "format": "int32",
+            "nullable": true,
+            "example": -251048
+          },
+          "message": {
+            "type": "string",
+            "description": "Gets the formatted error message, which is the NationalInstruments.SystemLink.ServiceBase.ErrorHandling.ErrorCode.Message\nwith NationalInstruments.SystemLink.ServiceBase.HttpError.Args inserted into any placeholders.",
+            "nullable": true,
+            "example": "Workspace '{0}' does not exist."
+          },
+          "resourceType": {
+            "type": "string",
+            "description": "Gets the type of resource associated with the error, if any. Typically only\nused for instances within NationalInstruments.SystemLink.ServiceBase.HttpError.InnerErrors.",
+            "nullable": true,
+            "example": "Resource type"
+          },
+          "resourceId": {
+            "type": "string",
+            "description": "Gets the ID of the resource associated with the error, if any. Typically only\nused for instances within NationalInstruments.SystemLink.ServiceBase.HttpError.InnerErrors.",
+            "nullable": true,
+            "example": "f0d90565fe4b4c1ea78b7bd433d4d214"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Gets the arguments that produced NationalInstruments.SystemLink.ServiceBase.HttpError.Message.",
+            "nullable": true,
+            "example": [
+              "Workspace"
+            ]
+          },
+          "innerErrors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HttpError"
+            },
+            "description": "Gets any nested errors if this instance represents more than one error. Typically\nonly set for instances related to NationalInstruments.SystemLink.ServiceBase.ErrorHandling.SkylineErrorCodes.OneOrMoreErrorsOccurred.",
+            "nullable": true,
+            "example": [ ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the standard error structure."
+      },
+      "Job": {
+        "type": "object",
+        "properties": {
+          "jid": {
+            "type": "string",
+            "description": "The job ID.",
+            "nullable": true,
+            "example": "54af4b95-ea89-48df-b21f-dddf56083476"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the system that the job targets.",
+            "nullable": true,
+            "example": "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51"
+          },
+          "createdTimestamp": {
+            "type": "string",
+            "description": "The timestamp representing when the job was created.",
+            "format": "date-time",
+            "example": "2024-03-15T15:15:13.378Z"
+          },
+          "lastUpdatedTimestamp": {
+            "type": "string",
+            "description": "The timestamp representing when the job was last updated.",
+            "format": "date-time",
+            "example": "2024-03-20T15:15:13.378Z"
+          },
+          "dispatchedTimestamp": {
+            "type": "string",
+            "description": "The timestamp representing when the job was dispatched.",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-03-20T15:15:13.378Z"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobState"
+              }
+            ],
+            "description": "The state of the job: CANCELED, FAILED, SUCCEDED, OUTOFQUEUE, INQUEUE, INPROGRESS",
+            "nullable": true
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "nullable": true
+            },
+            "description": "Metadata of the job.",
+            "nullable": true,
+            "example": {
+              "queued": true
+            }
+          },
+          "config": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobConfig"
+              }
+            ],
+            "description": "Configuration information of the job.",
+            "nullable": true
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobResult"
+              }
+            ],
+            "description": "Result of the job.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a system management job with its current state, configuration, and result."
+      },
+      "JobConfig": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "The user who created the job.",
+            "nullable": true,
+            "example": "a-valid-user-id"
+          },
+          "tgt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Target system of the job.",
+            "nullable": true,
+            "example": [
+              "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51"
+            ]
+          },
+          "fun": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Salt functions related to the job.",
+            "nullable": true,
+            "example": [
+              "system.set_computer_desc"
+            ]
+          },
+          "arg": {
+            "type": "array",
+            "items": { },
+            "description": "Arguments of the salt functions.",
+            "nullable": true,
+            "example": [
+              "A description"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains the configuration for a system management job."
+      },
+      "JobResult": {
+        "type": "object",
+        "properties": {
+          "jid": {
+            "type": "string",
+            "description": "The job ID.",
+            "nullable": true,
+            "example": "54af4b95-ea89-48df-b21f-dddf56083476"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the system that the job targeted.",
+            "nullable": true,
+            "example": "HVM_domU--SN-ec20418e-d93b-2de3-b957-28e29379cade--MAC-12-9D-96-E7-CA-51"
+          },
+          "retcode": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Return code of the job.",
+            "nullable": true,
+            "example": [
+              0
+            ]
+          },
+          "return": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Return code of the job.",
+            "nullable": true,
+            "example": [
+              "SUCCESS"
+            ]
+          },
+          "success": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "description": "Whether the job succeeded or not.",
+            "nullable": true,
+            "example": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains the result of a job execution."
+      },
+      "JobState": {
+        "enum": [
+          "SUCCEEDED",
+          "OUTOFQUEUE",
+          "INQUEUE",
+          "INPROGRESS",
+          "CANCELED",
+          "FAILED"
+        ],
+        "type": "string"
+      },
+      "JobsSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "activeCount": {
+            "type": "integer",
+            "description": "The number of active jobs.",
+            "format": "int32",
+            "example": 5
+          },
+          "failedCount": {
+            "type": "integer",
+            "description": "The number of failed jobs.",
+            "format": "int32",
+            "example": 5
+          },
+          "succeededCount": {
+            "type": "integer",
+            "description": "The number of succeeded jobs.",
+            "format": "int32",
+            "example": 5
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a summary of job counts grouped by status."
+      },
+      "KeyAction": {
+        "enum": [
+          "ACCEPT",
+          "REJECT",
+          "DELETE"
+        ],
+        "type": "string",
+        "description": "Model for action to be performed.\n  * ACCEPT: Accept the associated key.\n  * REJECT: Reject the associated key.\n  * DELETE: Delete the associated key."
+      },
+      "KeyRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "A string representing the system ID.",
+            "nullable": true,
+            "example": "HVM_domU--SN-ec200972-eeca-062e-5bf5-017a25451b39--MAC-0A-E1-20-D6-96-2B"
+          },
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KeyAction"
+              }
+            ],
+            "description": "The action to be performed.\n  * ACCEPT: Accept the associated key.\n  * REJECT: Reject the associated key.\n  * DELETE: Delete the associated key.",
+            "example": "ACCEPT"
+          },
+          "key": {
+            "type": "string",
+            "description": "A string representing the public authorization key. If this field is specified, verification that the system ID is associated with this auth key will happen before the desired action is executed.",
+            "nullable": true,
+            "example": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A..."
+          },
+          "workspace": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for object defining a system ID and the action that should be performed over the key."
+      },
+      "ListSystemsKeysRequest": {
+        "type": "object",
+        "properties": {
+          "systemIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of system ids for which to return keys.",
+            "nullable": true,
+            "example": [
+              "NI_PXIe-8840_Quad-Core--SN-03103DD2--MAC-00-80-2F-16-48-7E"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to retrieve the keys for one or more systems."
+      },
+      "ManageKeysRequest": {
+        "type": "object",
+        "properties": {
+          "isAsync": {
+            "type": "boolean",
+            "description": "Deprecated",
+            "example": false
+          },
+          "keyActions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyRequest"
+            },
+            "description": "The list of key actions to perform.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for request to perform specific acceptance actions to system keys."
+      },
+      "MaterializedSystemModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique identifier of the system.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4"
+          },
+          "alias": {
+            "type": "string",
+            "description": "The user-friendly display name (alias) of the system.",
+            "nullable": true,
+            "example": "Production Controller 1"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "The identifier of the workspace the system belongs to.",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          },
+          "scanCode": {
+            "type": "string",
+            "description": "The scan code used to identify the system during discovery.",
+            "nullable": true,
+            "example": "01A2B3C4"
+          },
+          "locationId": {
+            "type": "string",
+            "description": "The identifier of the physical or logical location associated with the system.",
+            "nullable": true,
+            "example": "55db2a38-5b18-4f51-a89b-02e8845288ab"
+          },
+          "connected": {
+            "type": "string",
+            "description": "The connection state of the system (e.g., connected, disconnected).",
+            "nullable": true,
+            "example": "true"
+          },
+          "activated": {
+            "type": "boolean",
+            "description": "Whether the system has been activated.",
+            "nullable": true,
+            "example": true
+          },
+          "httpConnected": {
+            "type": "boolean",
+            "description": "Whether the system is connected over HTTP.",
+            "nullable": true,
+            "example": false
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "A dictionary of user-defined properties associated with the system.",
+            "nullable": true,
+            "example": {
+              "department": "Manufacturing"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A collection of keywords used for tagging and searching the system.",
+            "nullable": true,
+            "example": [
+              "production",
+              "lab-a"
+            ]
+          },
+          "createdTimestamp": {
+            "type": "string",
+            "description": "The timestamp indicating when the system was first registered.",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "lastUpdatedTimestamp": {
+            "type": "string",
+            "description": "The timestamp indicating when the system was last updated.",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-06-01T14:22:00Z"
+          },
+          "removed": {
+            "type": "boolean",
+            "description": "Whether the system has been removed (soft-deleted).",
+            "nullable": true,
+            "example": false
+          },
+          "minionDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MinionDetails"
+              }
+            ],
+            "description": "The minion agent details, including the agent's identity and connection metadata.",
+            "nullable": true
+          },
+          "advancedGrains": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdvancedGrains"
+              }
+            ],
+            "description": "The advanced grains containing hardware and operating system facts reported by the system.",
+            "nullable": true
+          },
+          "packages": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PackageInfo"
+            },
+            "description": "The dictionary of installed packages on the system, keyed by package name.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a materialized (denormalized) view of a managed system for search and query operations.\nContains flattened system identity, connection state, metadata, minion agent details,\nhardware/OS grains, and installed package information."
+      },
+      "MinionDetails": {
+        "type": "object",
+        "properties": {
+          "localhost": {
+            "type": "string",
+            "description": "The hostname of the managed system as reported by the minion.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4"
+          },
+          "ip4Interfaces": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            },
+            "description": "A mapping of network interface names to their IPv4 addresses.",
+            "nullable": true,
+            "example": {
+              "eth0": [
+                "192.168.1.100"
+              ]
+            }
+          },
+          "ip6Interfaces": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            },
+            "description": "A mapping of network interface names to their IPv6 addresses.",
+            "nullable": true,
+            "example": {
+              "eth0": [
+                "fe80::280:2fff:fe01:a2b3"
+              ]
+            }
+          },
+          "hwaddrInterfaces": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "A mapping of network interface names to their MAC (hardware) addresses.",
+            "nullable": true,
+            "example": {
+              "eth0": "00:80:2F:01:A2:B3"
+            }
+          },
+          "vendor": {
+            "type": "string",
+            "description": "The hardware vendor of the managed system.",
+            "nullable": true,
+            "example": "National Instruments"
+          },
+          "model": {
+            "type": "string",
+            "description": "The hardware model of the managed system.",
+            "nullable": true,
+            "example": "NI cRIO-9068"
+          },
+          "osFamily": {
+            "type": "string",
+            "description": "The operating system family (e.g., Windows, Linux).",
+            "nullable": true,
+            "example": "NILinuxRT"
+          },
+          "cpuArch": {
+            "type": "string",
+            "description": "The CPU architecture of the managed system (e.g., x86_64, ARM).",
+            "nullable": true,
+            "example": "x86_64"
+          },
+          "osRelease": {
+            "type": "string",
+            "description": "The operating system release version string.",
+            "nullable": true,
+            "example": "10.0"
+          },
+          "osFullName": {
+            "type": "string",
+            "description": "The full display name of the operating system.",
+            "nullable": true,
+            "example": "NI Linux Real-Time 10.0"
+          },
+          "osArchitectures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The OS architectures supported by the managed system.",
+            "nullable": true,
+            "example": [
+              "x86_64"
+            ]
+          },
+          "serialNumber": {
+            "type": "string",
+            "description": "The serial number of the managed system hardware.",
+            "nullable": true,
+            "example": "01A2B3C4"
+          },
+          "master": {
+            "type": "string",
+            "description": "The address of the Salt master server that this minion reports to.",
+            "nullable": true,
+            "example": "systemlink.example.com"
+          },
+          "systemTag": {
+            "type": "string",
+            "description": "A user-defined tag assigned to the managed system.",
+            "nullable": true,
+            "example": "production"
+          },
+          "systemStartTime": {
+            "type": "string",
+            "description": "The date and time when the managed system was last started.",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-06-01T08:00:00Z"
+          },
+          "description": {
+            "type": "string",
+            "description": "A human-readable description of the managed system.",
+            "nullable": true,
+            "example": "Production test controller"
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Indicates whether the managed system is in a locked state.",
+            "nullable": true,
+            "example": false
+          },
+          "secured": {
+            "type": "boolean",
+            "description": "Indicates whether the managed system is in a secured state.",
+            "nullable": true,
+            "example": true
+          },
+          "version": {
+            "type": "string",
+            "description": "The version of the Salt minion agent installed on the managed system.",
+            "nullable": true,
+            "example": "3006.1"
+          },
+          "startupSettings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsStartupSettings"
+              }
+            ],
+            "description": "The startup settings configured for the minion agent.",
+            "nullable": true
+          },
+          "networkSettings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsNetworkSettings"
+              }
+            ],
+            "description": "The network settings configured on the managed system.",
+            "nullable": true
+          },
+          "fqdn": {
+            "type": "string",
+            "description": "The fully qualified domain name (FQDN) of the managed system.",
+            "nullable": true,
+            "example": "NI-cRIO-9068-01A2B3C4.corp.example.com"
+          },
+          "locale": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GrainsLocaleInfo"
+              }
+            ],
+            "description": "The locale information for the managed system.",
+            "nullable": true
+          },
+          "systemImageName": {
+            "type": "string",
+            "description": "The name of the system image installed on the managed system.",
+            "nullable": true,
+            "example": "nilrt"
+          },
+          "systemImageVersion": {
+            "type": "string",
+            "description": "The version of the system image installed on the managed system.",
+            "nullable": true,
+            "example": "10.0"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Describes the details of a Salt minion (agent) running on a managed system."
+      },
+      "PackageInfo": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "description": "The user-friendly display name of the package.",
+            "nullable": true,
+            "example": "NI CompactRIO"
+          },
+          "displayVersion": {
+            "type": "string",
+            "description": "The user-friendly display version of the package.",
+            "nullable": true,
+            "example": "24.0.0"
+          },
+          "displayNameAndVersion": {
+            "type": "string",
+            "description": "The combined display name and version string.",
+            "nullable": true,
+            "example": "NI CompactRIO 24.0.0"
+          },
+          "version": {
+            "type": "string",
+            "description": "The package version.",
+            "nullable": true,
+            "example": "24.0.0.49283"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents information about a software package installed on a managed system."
+      },
+      "QueryJobsRequest": {
+        "type": "object",
+        "properties": {
+          "skip": {
+            "type": "integer",
+            "description": "The number of resources to skip.",
+            "format": "int64",
+            "example": 0
+          },
+          "take": {
+            "type": "integer",
+            "description": "The number of resources to return. The maximum value is 1000.",
+            "format": "int64",
+            "nullable": true,
+            "example": 1000
+          },
+          "filter": {
+            "type": "string",
+            "description": "The filter criteria for jobs or systems. Consists of a string of queries composed using AND/OR operators. String values and date strings need to be enclosed in double quotes. Parenthesis can be used around filters to better define the order of operations.\nFilter syntax: '[property name][operator][operand] and [property name][operator][operand]'\n            \nOperators:\n- Equals operator '='. Example: 'x = y'\n- Not equal operator '!='. Example: 'x != y'\n- Greater than operator '>'. Example: 'x > y'\n- Greater than or equal operator '>='. Example: 'x >= y'\n- Less than operator '<'. Example: 'x < y'\n- Less than or equal operator '<='. Example: 'x <= y'\n- Logical AND operator 'and' or '&&'. Example: 'x and y'\n- Logical OR operator 'or' or '||'. Example: 'x or y'\n- Contains operator '.Contains()', used to check if a list contains an element. Example: 'x.Contains(y)'\n- Not Contains operator '!.Contains()', used to check if a list does not contain an element. Example: '!x.Contains(y)'\n            \nValid job properties that can be used in the filter:\n- jid : String representing the ID of the job.\n- id : String representing the ID of the system.\n- createdTimestamp: ISO-8601 formatted timestamp string specifying the date when the job was created.\n- lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the job was updated.\n- dispatchedTimestamp: ISO-8601 formatted timestamp string specifying the date when the job was actually sent to the system.\n- state: String representing the state of the job.\n- metadata: Object containg the the metadata of job. Example: metadata.queued\n- config.user: String representing the user who created the job.\n- config.tgt: List of strings representing the targeted systems. Example: config.tgt.Contains(\"id\")\n- config.fun: List of strings representing the functions to be executed within the job. Example: config.fun.Contains(\"nisysmgmt.set_blackout\")\n- config.arg: An array of arrays of variable type elements that are arguments to the function specified by the \"fun\" property. Example: config.arg[0].Contains(\"test\")\n- result.return: An array of objects representing return values for each executed function. Example:\n  result.return[0].Contains(\"Success\")\n            \n- result.retcode: An array of integers representing code values for each executed function. Example: result.retcode\n- result.success: An array of booleans representing success values for each executed function. Example:\n  result.success.Contains(false)",
+            "nullable": true,
+            "example": "result.success.Contains(false)"
+          },
+          "projection": {
+            "type": "string",
+            "description": "Specifies the projection for resources. Use this field to receive specific properties of the model.\nExamples:\n    - 'new(id,jid,state)'\n    - 'new(id,jid,config.user as user)'\n    - 'new(id,jid,state,lastUpdatedTimestamp,metadata.queued as queued)'",
+            "nullable": true,
+            "example": "new(id,jid,state,lastUpdatedTimestamp,metadata.queued as queued)"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "The order in which data returns.",
+            "nullable": true,
+            "example": "createdTimestamp descending"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to query jobs with filtering, projection, sorting, and paging options."
+      },
+      "QueryJobsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { },
+            "description": "The data returned by query.",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "description": "The total number of resources that matched the query.",
+            "format": "int64",
+            "example": 5
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for response of a query request."
+      },
+      "QuerySystemsRequest": {
+        "type": "object",
+        "properties": {
+          "skip": {
+            "type": "integer",
+            "description": "The number of resources to skip.",
+            "format": "int32",
+            "example": 0
+          },
+          "take": {
+            "type": "integer",
+            "description": "The number of resources to return. The maximum value is 1000.",
+            "format": "int32",
+            "example": 1000
+          },
+          "filter": {
+            "type": "string",
+            "description": "The filter criteria for jobs or systems. Consists of a string of queries composed using AND/OR operators. String values and date strings need to be enclosed in double quotes. Parenthesis can be used around filters to better define the order of operations.\nFilter syntax: '[property name][operator][operand] and [property name][operator][operand]'\n            \nOperators:\n- Equals operator '='. Example: 'x = y'\n- Not equal operator '!='. Example: 'x != y'\n- Greater than operator '>'. Example: 'x > y'\n- Greater than or equal operator '>='. Example: 'x >= y'\n- Less than operator '<'. Example: 'x < y'\n- Less than or equal operator '<='. Example: 'x <= y'\n- Logical AND operator 'and' or '&&'. Example: 'x and y'\n- Logical OR operator 'or' or '||'. Example: 'x or y'\n- Contains operator '.Contains()', used to check if a list contains an element. Example: 'x.Contains(y)'\n- Not Contains operator '!.Contains()', used to check if a list does not contain an element. Example: '!x.Contains(y)'\n            \nValid system properties that can be used in the filter:\n- id : String representing the ID of the system.\n- createdTimestamp: ISO-8601 formatted timestamp string specifying the date when the system was registered.\n- lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system was updated.\n- alias: String representing the alias of the system.\n- activation.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system activation was updated.\n- activation.data.activated: Boolean representing whether the system is activated or not.\n- activation.data.licenseName: String representing the name of the license.\n- activation.data.licenseVersion: String representing the license version.\n- connected.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system connection was updated.\n- connected.data.state: String representing the state of the system.\n- grains.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system grains were updated.\n- grains.data: Dictionary of string to object representing general information about the system. Example: grains.data.os == \"Windows\"\n- packages.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system installed packages were updated.\n- packages.data: Dictionary representing software packages installed on the system. Example: packages.data.ni-package-manager-upgrader.version: String representing the installed version of ni-package-manager-upgrader package.\n- feeds.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system configured feeds were updated.\n- feeds.data: Dictionary representing the feeds configured on the system.\n- keywords.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system keywords were updated.\n- keywords.data: Array of strings representing the keywords of the system. Example: keywords.data.Contains(\"test\")\n- properties.lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system properties were updated.\n- properties.data: Dictionary of string to string representing metadata information about a system. Example: properties.data.owner == \"admin\"\n- status.data.http_connected: Boolean representing the status of the http connection to the master.",
+            "nullable": true,
+            "example": "status.data.http_connected.Equals(true)"
+          },
+          "projection": {
+            "type": "string",
+            "description": "Specifies the projection for resources. Use this field to receive specific properties of the model.\nExamples:\n    - 'new(id,connected)'\n    - 'new(id,alias,grains.data.host as host)'\n    - 'new(id,lastUpdatedTimestamp,properties.data.location as location)'",
+            "nullable": true,
+            "example": "new(id,alias,grains.data.host as host)"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "The order in which data returns.",
+            "nullable": true,
+            "example": "alias"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to query systems with filtering, projection, sorting, and paging options."
+      },
+      "RemoveSystemsRequest": {
+        "type": "object",
+        "properties": {
+          "tgt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of strings representing the IDs of systems to remove from SystemLink.",
+            "nullable": true,
+            "example": [
+              "HVM_domU--SN-ec200972-eeca-062e-5bf5-017a25451b39--MAC-0A-E1-20-D6-96-2B"
+            ]
+          },
+          "force": {
+            "type": "boolean",
+            "description": "A Boolean which specifies whether to remove systems from the database immediately (True) or wait until the unregister job returns from systems (False). If True, unregister job failures are not cached.",
+            "default": true,
+            "example": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for request to unregister systems from the server."
+      },
+      "RemoveSystemsResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HttpError"
+              }
+            ],
+            "description": "Gets or sets an error to include in the response.",
+            "nullable": true
+          },
+          "jid": {
+            "type": "string",
+            "description": "The job ID of the unregistration job sent to connected systems.",
+            "nullable": true,
+            "example": "20240601142200123456"
+          },
+          "removedIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of system IDs removed from the database immediately.",
+            "nullable": true,
+            "example": [
+              "HVM_domU--SN-ec200972-eeca-062e-5bf5-017a25451b39--MAC-0A-E1-20-D6-96-2B"
+            ]
+          },
+          "failedIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FailedUnregisterRequest"
+            },
+            "description": "An array of objects defining failed unregister operations.",
+            "nullable": true,
+            "example": [
+              "HVM_domU--SN-ec200972-eeca-062e-5bf5-017a25451b39--MAC-0A-E1-20-D6-96-2B"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for response of the request to unregister systems."
+      },
+      "ReportType": {
+        "enum": [
+          "SOFTWARE",
+          "HARDWARE"
+        ],
+        "type": "string",
+        "description": "Model for the type of the report to be created.\n * SOFTWARE: The report will contain the installed software packages.\n * HARDWARE: The report will contain information about the hardware configuration of the system."
+      },
+      "SearchSystemsRequest": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "The filter criteria for systems. Consists of a Lucene-based query string. String values and date strings need to be enclosed in double quotes. Parenthesis can be used around filters to better define the order of operations.\nFilter syntax: '[field]: \"[value]\" [operator] [field]: \"[value]\"'\n            \nWhen no field is specified, the value is matched against the default fields:\nid, alias, scanCode, keywords, minionDetails.description, minionDetails.localhost, minionDetails.vendor, minionDetails.model,\nminionDetails.serialNumber, minionDetails.systemTag, advancedGrains.ipv4, advancedGrains.ipv6, minionDetails.version,\nminionDetails.osFamily, minionDetails.osRelease, minionDetails.osFullName, minionDetails.systemImageName, minionDetails.systemImageVersion,\nproperty values and location names.\n            \nOperators:\n- Logical AND operator 'AND'. Example: 'alias: \"name\" AND connected: \"CONNECTED\"'\n- Logical OR operator 'OR'. Example: 'alias: \"name\" OR connected: \"CONNECTED\"'\n- Negation operator 'NOT'. Example: 'connected: (NOT \"CONNECTED\")'\n- Wildcard operator '\\*', used to match any sequence of characters. Example: 'alias: \"NI-91\\*\"'\n- Exists operator '\\_exists\\_', used to match assets where a field has any value. Example: '\\_exists\\_: \"properties.property key\"'\n- Range bracket syntax, used to match values between two bounds for numeric and date fields.\n  Square brackets '[' and ']' denote inclusive bounds, curly braces '{' and '}' denote exclusive bounds, and '\\*' denotes no bound (infinity).\n  Examples:\n  - 'minionDetails.systemStartTime: [\\* TO \"2024-01-01T00:00:00Z\"]' matches systems that started on or before January 1st, 2024.\n  - 'minionDetails.systemStartTime: [\"2024-01-01T00:00:00Z\" TO \\*]' matches systems that started on or after January 1st, 2024.\n            \nThe filter is case insensitive for both field names and values.\n            \nValid system properties that can be used in the filter:\n- id: String representing the ID of the system.\n- alias: String representing the alias of the system.\n- workspace: String representing the workspace of the system.\n- scanCode: String representing the scan code of the system.\n- locationId: String representing the location ID of the system.\n- connected: String representing the connection state of the system.\n- httpConnected: Boolean representing the status of the HTTP connection to the master.\n- createdTimestamp: ISO-8601 formatted timestamp string specifying the date when the system was registered.\n- lastUpdatedTimestamp: ISO-8601 formatted timestamp string specifying the last date the system was updated.\n- keywords: String representing a keyword assigned to the system. Example: 'keywords:\"test\"'\n- properties.{key}: String value of a custom property. Example: 'properties.owner:\"admin\"'\n- minionDetails.osFamily (grain: os_family): String representing the operating system family.\n- minionDetails.serialNumber (grain: serialnumber): String representing the serial number of the system.\n- minionDetails.fqdn (grain: fqdn): String representing the fully qualified domain name.\n- minionDetails.description (grain: computer_desc): String representing the description of the system.\n- minionDetails.cpuArch (grain: cpuarch): String representing the CPU architecture.\n- minionDetails.version (grain: nisystemlink_version): String representing the installed NI SystemLink version.\n- minionDetails.systemImageName (grain: nilrt_system_image_name): String representing the NI Linux RT system image name.\n- minionDetails.systemImageVersion (grain: nilrt_system_image_version): String representing the NI Linux RT system image version.\n- minionDetails.osFullName (grain: osfullname): String representing the full name of the operating system.\n- minionDetails.localhost (grain: localhost): String representing the hostname of the system.\n- minionDetails.vendor (grain: manufacturer): String representing the vendor.\n- minionDetails.model (grain: productname): String representing the model.\n- minionDetails.locked (grain: minion_blackout): Boolean representing whether the system is locked.\n- minionDetails.osRelease (grain: osrelease): String representing the operating system release version.\n- minionDetails.secured (grain: is_superuser_password_set): Boolean representing whether a superuser password is set.\n- minionDetails.systemStartTime (grain: boottime): ISO-8601 formatted timestamp string specifying when the system last started.\n- minionDetails.systemTag (grain: system_tag): String representing the system tag.\n- minionDetails.startupSettings.consoleOut (grain: startup_settings.ConsoleOut): String representing the ConsoleOut startup setting.\n- minionDetails.startupSettings.embeddedUI (grain: startup_settings.EmbeddedUI): String representing the EmbeddedUI startup setting.\n- minionDetails.startupSettings.labVIEWAccess (grain: startup_settings.LabVIEWAccess): String representing the LabVIEWAccess startup setting.\n- minionDetails.startupSettings.noApp (grain: startup_settings.NoApp): String representing the NoApp startup setting.\n- minionDetails.startupSettings.noFPGAApp (grain: startup_settings.NoFPGAApp): String representing the NoFPGAApp startup setting.\n- advancedGrains.nodeName (grain: nodename): String representing the node name.\n- advancedGrains.deviceClass (grain: deviceclass): String representing the device class.\n- advancedGrains.host (grain: host): String representing the host name.\n- advancedGrains.cpuModel (grain: cpu_model): String representing the CPU model.\n- advancedGrains.fqdns (grain: fqdns): String representing a fully qualified domain name from the list of FQDNs.\n- advancedGrains.os (grain: os): String representing the operating system name.\n- advancedGrains.ipv4 (grain: ipv4): String representing an IPv4 address of the system.\n- advancedGrains.ipv6 (grain: ipv6): String representing an IPv6 address of the system.\n- advancedGrains.domain (grain: domain): String representing the network domain.\n- advancedGrains.timezone (grain: timezone): String representing the system timezone.\n- packages.name: String representing the name of an installed package. Example: 'packages.name:\"ni-package-manager\"'\n- packages.displayname: String representing the display name of an installed package.\n- packages.{name}.version: Version of a specific installed package, supports range queries. Example: 'packages.ni-package-manager.version:\"1.2.3\"'\n- location.enabled: Boolean representing whether the associated location is enabled.\n- location.keywords: String representing a keyword assigned to the associated location.\n- location.type: String representing the type of the associated location.\n- location.blank: Boolean representing whether the system has no location assigned. Example: 'location.blank:true'\n- location.properties.{key}: String value of a property on the associated location. Example: 'location.properties.region:\"US\"'\n- location.path.id: String representing the ID of a segment in the location path (e.g. get systems under a given location)",
+            "nullable": true,
+            "example": "alias:\"mySystem\" AND httpConnected:true"
+          },
+          "skip": {
+            "type": "integer",
+            "description": "The number of resources to skip in the result when paging. For example, a list of 100 resources with a skip value of 50 will return entries 51 through 100.",
+            "format": "int32",
+            "example": 0
+          },
+          "take": {
+            "type": "integer",
+            "description": "How many resources to return in the result. For example, a list of 100 resources with a take value of 25 will return entries 1 through 25.",
+            "format": "int32",
+            "nullable": true,
+            "example": 1000
+          },
+          "orderBy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SystemsOrderByField"
+              }
+            ],
+            "description": "The order in which data returns.",
+            "nullable": true,
+            "example": "ID"
+          },
+          "descending": {
+            "type": "boolean",
+            "description": "Whether to return the systems in the descending order. If OrderBy is not specified, this property is ignored. If OrderBy is specified, this property defaults to false.",
+            "example": true
+          },
+          "projection": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The list of fields to include in each returned system. If projection is not provided, all system data is returned except package data.\n            \nPackage projection syntax:\n- packages[\"{packageName}\"] returns all fields for that package.\n- packages[\"{packageName}\"].{field} returns a specific field for that package.\n- Multiple package entries and multiple fields can be combined in a single projection.\n- Package and package-field names are case-insensitive when resolving projections.\n            \nExamples:\n- [\"id\", \"alias\"]\n- [\"minionDetails\", \"advancedGrains.ipv4\"]\n- [\"packages[\\\\\"ni-package-manager\\\\\"].version\", \"id\"]\n- [\"packages[\\\\\"ni-package-manager\\\\\"]\"]",
+            "nullable": true,
+            "example": [
+              "id",
+              "alias"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to search for systems using Lucene-based query syntax."
+      },
+      "SearchSystemsResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HttpError"
+              }
+            ],
+            "description": "Gets or sets an error to include in the response.",
+            "nullable": true
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaterializedSystemModel"
+            },
+            "description": "The collection of systems matching the search criteria.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the response returned when searching for managed systems."
+      },
+      "SystemMetadata": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          },
+          "locationId": {
+            "type": "string",
+            "description": "The location id of the system.",
+            "nullable": true,
+            "example": "e20aadfb-91fe-4596-97e8-e8cb67ff786a"
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "The properties (key, value).",
+            "nullable": true,
+            "example": {
+              "property_name": "pancakesort"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains metadata associated with a managed system, including workspace, location, and custom properties."
+      },
+      "SystemPatchRequest": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The new keywords assigned to the system.",
+            "nullable": true,
+            "example": [
+              "This",
+              "is",
+              "a list",
+              "of",
+              "keywords"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "The new properties assigned to the system.",
+            "nullable": true,
+            "example": {
+              "property_name": "pancakesort"
+            }
+          },
+          "alias": {
+            "type": "string",
+            "description": "The new alias of the system.",
+            "nullable": true,
+            "example": "Some example system"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "The ID of the workspace.",
+            "nullable": true,
+            "example": "33eba2fe-fe42-48a1-a47f-a6669479a8aa"
+          },
+          "scanCode": {
+            "type": "string",
+            "description": "The scan code of the system.",
+            "nullable": true,
+            "example": "e20aadfb-91fe-4596-97e8-e8cb67ff786a"
+          },
+          "locationId": {
+            "type": "string",
+            "description": "The location id of the system.",
+            "nullable": true,
+            "example": "e20aadfb-91fe-4596-97e8-e8cb67ff786a"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to update properties of a managed system."
+      },
+      "SystemUpdateInformation": {
+        "type": "object",
+        "properties": {
+          "systemId": {
+            "type": "string",
+            "description": "The system id.",
+            "nullable": true,
+            "example": "HVM_domU--SN-ec200972-eeca-062e-5bf5-017a25451b39--MAC-0A-E1-20-D6-96-2B"
+          },
+          "systemMetadata": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SystemMetadata"
+              }
+            ],
+            "description": "The system metadata.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for system ids and changes that need to be applied to the systems."
+      },
+      "SystemsOrderByField": {
+        "enum": [
+          "ID",
+          "LAST_UPDATED_TIMESTAMP",
+          "CREATED_TIMESTAMP",
+          "ALIAS"
+        ],
+        "type": "string"
+      },
+      "SystemsReportRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportType"
+              }
+            ],
+            "description": "The type of the report to be created.\n * SOFTWARE: The report will contain the installed software packages.\n * HARDWARE: The report will contain information about the hardware configuration of the system.",
+            "example": "\"SOFTWARE\""
+          },
+          "filter": {
+            "type": "string",
+            "description": "Specifies the filter criteria for systems.",
+            "nullable": true,
+            "example": "status.data.http_connected.Equals(true)"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for request containing the report type followed by a query filter that will be applied on systems."
+      },
+      "SystemsResponse": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "The total number of resources that matched the query.",
+            "format": "int64",
+            "example": 42
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Id of the system",
+                "example": "6b70e1df-ae93-4ded-9fe0-dc775732289b"
+              },
+              "alias": {
+                "type": "string",
+                "description": "Alias of the system",
+                "example": "MySystem"
+              },
+              "createdTimestamp": {
+                "type": "string",
+                "description": "Timestamp that represents the time the system was approved",
+                "format": "date-time",
+                "example": "2026-05-12T11:16:50.9720901Z"
+              },
+              "lastUpdatedTimestamp": {
+                "type": "string",
+                "description": "Timestamp that represents the last time the system entry has been changed",
+                "format": "date-time",
+                "example": "2026-05-12T11:16:50.9720901Z"
+              },
+              "connected": {
+                "type": "object",
+                "properties": {
+                  "lastPresentTimestamp": {
+                    "type": "string",
+                    "description": "The time at which the last connection heartbeat was received for the system.",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "description": "Timestamp that represents the last time when the system connection information has changed.",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "title": "SystemsState",
+                        "enum": [
+                          "ACTIVATED_WITHOUT_CONNECTION",
+                          "APPROVED",
+                          "DISCONNECTED",
+                          "CONNECTED_REFRESH_PENDING",
+                          "CONNECTED",
+                          "CONNECTED_REFRESH_FAILED",
+                          "VIRTUAL"
+                        ],
+                        "type": "string",
+                        "description": "Specifies whether the system is connected to the server and has updated the server with its data",
+                        "example": "CONNECTED"
+                      }
+                    }
+                  }
+                },
+                "description": "The connected information of a system"
+              },
+              "grains": {
+                "type": "object",
+                "properties": {
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "example": "pancakesort"
+                    }
+                  }
+                },
+                "description": "The grains information of a system"
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "example": "pancakesort"
+                    }
+                  }
+                },
+                "description": "The status information of a system"
+              },
+              "packages": {
+                "type": "object",
+                "properties": {
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "example": "pancakesort"
+                    }
+                  }
+                },
+                "description": "The packages information of a system"
+              },
+              "feeds": {
+                "type": "object",
+                "properties": {
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "example": "pancakesort"
+                    }
+                  }
+                },
+                "description": "The feeds information of a system"
+              },
+              "keywords": {
+                "type": "object",
+                "properties": {
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "array"
+                  }
+                },
+                "description": "The keywords information of a system"
+              },
+              "properties": {
+                "type": "object",
+                "properties": {
+                  "lastUpdatedTimestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-05-12T11:16:50.9720901Z"
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "example": "pancakesort"
+                    }
+                  }
+                },
+                "description": "The properties information of a system"
+              },
+              "workspace": {
+                "type": "string",
+                "description": "The workspace information of a system",
+                "example": "6b70e1df-ae93-4ded-9fe0-dc775732289b"
+              },
+              "removed": {
+                "type": "boolean",
+                "description": "Indicates whether the system is being removed",
+                "example": false
+              }
+            },
+            "description": "A system data"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for response of a query systems request."
+      },
+      "SystemsSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "connectedCount": {
+            "type": "integer",
+            "description": "The number of systems connected to the server.",
+            "format": "int32",
+            "example": 5
+          },
+          "disconnectedCount": {
+            "type": "integer",
+            "description": "The number of systems disconnected from the server.",
+            "format": "int32",
+            "example": 5
+          },
+          "virtualCount": {
+            "type": "integer",
+            "description": "The number of virtual systems that have no connection to the server.",
+            "format": "int32",
+            "example": 5
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model for summary information about the systems that have been approved to the server that are connected or disconnected."
+      },
+      "UpdateSystemsRequest": {
+        "type": "object",
+        "properties": {
+          "systemsUpdateInformation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemUpdateInformation"
+            },
+            "description": "Data with which to update the information of one or more systems.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to update information for one or more managed systems."
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "type": "apiKey",
+        "name": "X-NI-API-KEY",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "apikey": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Job"
+    },
+    {
+      "name": "RootEndpoint"
+    },
+    {
+      "name": "SearchableSystem"
+    },
+    {
+      "name": "System"
+    }
+  ]
+}
